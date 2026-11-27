@@ -1,4 +1,29 @@
 export const longDesc = {
+    V_EUREKA_SIM2REAL:
+`TBC
+`,
+    V_EUREKA:
+`This project is the first part of my masters thesis, which itself is a piece of a larger research project for the Robot Learning Team at the CARES lab focusing on bridging the sim2real gap. It was also **published in the ACRA 2026** conference linked below.
+V-Eureka is a framework for integrating visual understanding into reinforcement learning, particularly **automated reward evolution** (Eureka, see links below for details), which is what this project builds on.
+Eureka's main gap is that it optimises purely for fitness without any understand of *how* a policy is achieving it, thus leading to reward hacking or poor behaviours that don't translate well to the real world.
+V-Eureka aims to bridge that by nudging the policy to learn behaviours more aligned with how a user intends it to be done.
+
+This is done in 2 main ways
+1. Visual Analysis.
+2. Combined selection criteria.
+
+The first is visual analysis using a **vision-language model (VLM)** to observe policy rollouts and provide feedback on how well the policy is achieving the intended behaviour. 
+In addition to text feedback, the VLM also grades a rollout with a *visual score* using a strict criteria based on the most severe behavioural defect.
+
+Secondly, Eureka works by selecting the *best policy* per iteration, discarding all others. We update this selection policy by combining the *fitness score* and the *visual score* to select the best policy per iteration, steering training towards policies that are both high performing and aligned with the intended behaviour.
+
+V-Eureka was tested extensively over two main tasks, a robotic manipulation task and a locomotion task, in **Isaac Lab**. The results showed that V-Eureka was able to achieve a higher fitness score consistently over base Eureka in the hand manipulation task, whilst also improving search effifiency in finding
+good policies. Behaviour was tested using human raters given pairs of unlabelled video rollouts and asked to select which one was better. V-Eureka was preferred across the board for both tasks with a 67% win rate.
+
+For future work, I'm currently working on testing V-Eureka in a sim2real setting, where the policies trained in simulation are transferred to a real robot. This is the next step in my masters thesis, and will be the focus of my next project.
+
+For more information on Eureka, and the full paper for V-Eureka, see the links below.
+`,
     MIDI_CTRL: 
 `This project is a small scale version of one I've wanted to build for years as a means to learn **RTOS** development and **matrix scanning** for devices with a high amount of inputs to build a fully fleshed out version of it later on.
 Using spare parts I had lying around I decided to go with 2 control surfaces that I could map via firmware.

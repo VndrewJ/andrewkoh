@@ -3,7 +3,53 @@ import { longDesc } from "./longDesc";
 export const projects = [
   {
     id: 1,
+    title: "[IN PROGRESS] Continuation of V-Eureka in Sim2Real",
+    year: 2027,
+    category: "Software, Robotics, AI",
+    description: "Bridging the sim2real in reinforcement learning for robotic manipulation.",
+    longDesc: longDesc.V_EUREKA_SIM2REAL,
+    tags: ["sim2real","Reinforcement Learning", "VLM"],
+    techStack: [
+    ],
+    links: [
+      { name: "Github", type: "github", url: "https://github.com/VndrewJ/midi-media-controller" },
+    ],
+    image: "", 
+    folder: "midi-ctrlr",
+    media: [
+    ]
+  },
+  {
+    id: 2,
+    title: "V-Eureka: Vision-Language Models as Visual Critics for AutomatedReward Evolution",
+    year: 2026,
+    category: "Software, Robotics, AI",
+    description: "A novel approach to integration of vision-language models into automated reward evolution for reinforcement learning in robotic manipulation.",
+    longDesc: longDesc.V_EUREKA,
+    tags: ["Reinforcement Learning", "VLM", "Simulation"],
+    techStack: [
+      { label: "Tools and Frameworks", items: ['Isaac Lab', 'OpenCV']},
+      { label: "LLM/VLM Models", items: ['Gemini-3.6 Flash', 'Qwen3']},
+    ],
+    links: [
+      { name: "V-Eureka Paper", type: "pdf", url: "" },
+      { name: "Github", type: "github", url: "https://github.com/UoA-CARES/ARD" },
+      { name: "Eureka Paper", type: "pdf", url: "https://arxiv.org/abs/2310.12931" },
+    ],
+    image: "/thumbnails/v-eureka.png", 
+    folder: "v-eureka",
+    media: [
+      { type: 'image', url: 'full-view.png', caption: 'Full view of the simulation environment, showing the robot arm and the object to be manipulated.' },
+      { type: 'image', url: 'V-Eureka Flow.png', caption: 'Flow diagram of the V-Eureka framework, showing integration into the base Eureka loop and what was changed.' },
+      { type: 'video', url: 'hand.webm', caption: 'Demo of the hand manipulation task.' },
+      { type: 'video', url: 'locomotion.webm', caption: 'Demo of the locomotion task.' },
+      { type: 'video', url: 'https://drive.google.com/file/d/11WqB72GRJNP4dwtUhSbrzIbKwpJnXSOh/preview', caption: 'Hand performance for each visual sore' },
+    ]
+  },
+  {
+    id: 3,
     title: "BLE-MIDI Controller",
+    year: 2026,
     category: "Embedded",
     description: "A bluetooth low energy midi controller built for real-time responsiveness",
     longDesc: longDesc.MIDI_CTRL,
@@ -25,8 +71,35 @@ export const projects = [
     ]
   },
   {
-    id: 2,
+    id : 4,
+    title: "Telemetry Oximeter Platform",
+    year: 2025,
+    category: "Software",
+    description: "A telemetry platform for pulse oximeters, enabling remote monitoring of patient vitals.",
+    longDesc: longDesc.TELE_OXI,
+    tags: ["Full-Stack Development", "IoT"],
+    techStack: [
+      { label: "Tools and Frameworks", items: ['React', 'Flask', 'Supabase (PostgreSQL)']},
+      { label: "Connectivity", items: ['BLE (Bleak)', 'REST API', 'Websockets']},
+      { label: "Database", items: ['Supabase', 'PostgreSQL']},
+      { label: "Security", items: ['Session Based Authentication']},
+    ],
+    links: [
+      { name: "Github", type: "github", url: "https://github.com/VndrewJ/tele-oximeter"},
+    ],
+    image: "/thumbnails/teleoximeter.jpg",
+    folder: "tele-oximeter",
+    media: [
+      { type: 'image', url: 'flowchart.jpg', caption: 'Flowchart of the system architecture and data flow' },
+      { type: 'image', url: 'Home.jpg', caption: 'Home page of web app, asking for session key a desired session.'},
+      { type: 'image', url: 'session.jpg', caption: 'Last 50 data entries for a sample session, updated live.' },
+      { type: 'image', url: 'tables.jpg', caption: 'SpO and Pulse Tables, updated live.'}
+    ]
+  },
+  {
+    id: 5,
     title: "6D Pose Estimation for Autonomous Assembly Robot",
+    year: 2024,
     category: "Robotics, Software",
     description: "A computer vision system for estimating the 6D pose of novel objects, designed for use in an autonomous assembly robot.",
     longDesc: longDesc.POSE_EST,
@@ -51,33 +124,9 @@ export const projects = [
     ]
   },
   {
-    id : 3,
-    title: "Telemetry Oximeter Platform",
-    category: "Software",
-    description: "A telemetry platform for pulse oximeters, enabling remote monitoring of patient vitals.",
-    longDesc: longDesc.TELE_OXI,
-    tags: ["Full-Stack Development", "IoT"],
-    techStack: [
-      { label: "Tools and Frameworks", items: ['React', 'Flask', 'Supabase (PostgreSQL)']},
-      { label: "Connectivity", items: ['BLE (Bleak)', 'REST API', 'Websockets']},
-      { label: "Database", items: ['Supabase', 'PostgreSQL']},
-      { label: "Security", items: ['Session Based Authentication']},
-    ],
-    links: [
-      { name: "Github", type: "github", url: "https://github.com/VndrewJ/tele-oximeter"},
-    ],
-    image: "/thumbnails/teleoximeter.jpg",
-    folder: "tele-oximeter",
-    media: [
-      { type: 'image', url: 'flowchart.jpg', caption: 'Flowchart of the system architecture and data flow' },
-      { type: 'image', url: 'Home.jpg', caption: 'Home page of web app, asking for session key a desired session.'},
-      { type: 'image', url: 'session.jpg', caption: 'Last 50 data entries for a sample session, updated live.' },
-      { type: 'image', url: 'tables.jpg', caption: 'SpO and Pulse Tables, updated live.'}
-    ]
-  },
-  {
-    id: 4,
+    id: 6,
     title: "Anthropomorphic Underactuated Robotic Gripper",
+    year: 2024,
     category: "Robotics, Mechanical",
     description: "A robotic gripper designed to mimic the human hand's dexterity using a singular actuator.",
     longDesc: longDesc.ROBOT_HAND,
@@ -102,8 +151,9 @@ export const projects = [
     ]
   },
   {
-    id : 5,
+    id : 7,
     title: "Autonomous Fire Fighting Robot",
+    year: 2024,
     category: "Embedded, Robotics",
     description: "A robot that autonomously navigates an obstacle course and extinguishes a candle flame.",
     longDesc: longDesc.FIRE_FIGHTING,
@@ -125,8 +175,9 @@ export const projects = [
     ]
   },
   {
-    id : 6,
+    id : 8,
     title: "Reinforcement Learning for Pokemon Red",
+    year: 2024,
     category: "Software, Machine Learning",
     description: "A reinforcement learning agent trained to play Pokemon Red using various policies and custom reward functions.",
     longDesc: longDesc.AI_POKEMON,
@@ -149,8 +200,9 @@ export const projects = [
     ]
   },
   {
-    id : 7,
+    id : 9,
     title: "Weld Gap Detection",
+    year: 2024,
     category: "Software",
     description: "Computer Vision system for detecting weld gap size and location",
     longDesc: "tbd",

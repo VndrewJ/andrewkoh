@@ -1,16 +1,57 @@
-# React + Vite
+# andrew-koh.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal portfolio website, live at [andrew-koh.com](https://andrew-koh.com). It showcases my projects (embedded systems, robotics, ML and more) along with my resume.
 
-Currently, two official plugins are available:
+Built with React, Vite, Tailwind CSS and React Router, and deployed to GitHub Pages.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting started
 
-## React Compiler
+Requires Node.js 20+.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+The dev server runs at http://localhost:5173 with hot module reloading.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Commands
+
+| Command           | What it does                                                        |
+| ----------------- | ------------------------------------------------------------------- |
+| `npm run dev`     | Start the local dev server with HMR                                 |
+| `npm run build`   | Build for production into `dist/` (also creates `dist/404.html`)    |
+| `npm run preview` | Serve the production build locally to check it before deploying    |
+| `npm run lint`    | Run ESLint over the project                                         |
+
+## Debugging and testing
+
+There's no automated test suite yet, so checks are manual:
+
+1. **Lint:** `npm run lint` catches common React and hooks mistakes.
+2. **Dev check:** `npm run dev` and click through the pages. Errors show in the browser console and in the Vite overlay. React DevTools is useful for inspecting component state.
+3. **Production check:** `npm run build && npm run preview`, then open http://localhost:4173. Do this before pushing, since some issues (broken asset paths, routing on refresh) only show up in the built site.
+
+To expose the dev server on your local network (e.g. to test on a phone), run `npm run dev -- --host`.
+
+## Project structure
+
+```
+public/            Static assets served as-is (resume PDF, thumbnails, project media, CNAME)
+src/
+  pages/           Route pages (Home, Projects)
+  components/      Navbar, Footer, project cards, grid and modal
+  data/
+    projects.js    Project list: titles, tags, tech stack, links, thumbnail
+    longDesc.js    Long-form Markdown descriptions shown in the project modal
+```
+
+### Adding a project
+
+1. Add an entry to `src/data/projects.js`.
+2. Put its thumbnail in `public/thumbnails/` and any other media in `public/projects/<folder>/`.
+3. Add its long description to `src/data/longDesc.js`.
+
+## Deployment
+
+Pushing to `main` triggers the GitHub Actions workflow in `.github/workflows/static.yml`. It builds the site and deploys `dist/` to GitHub Pages. `404.html` is a copy of `index.html` so that client-side routes still work when a page is refreshed or opened directly.

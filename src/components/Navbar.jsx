@@ -8,7 +8,7 @@ function Navbar() {
   const getLinkStyles = (path) => {
     const active = checkActive(path);
     return `flex flex-col items-center px-6 py-2 rounded-full transition-all duration-300 group ${
-      active ? 'text-sky-700' : 'text-stone-600 hover:text-sky-600'
+      active ? 'text-cyan-700' : 'text-stone-600 hover:text-cyan-600'
     }`;
   };
 
@@ -18,7 +18,7 @@ function Navbar() {
       <div className="absolute top-0 left-0 px-10 py-8 z-0">
         <Link 
           to="/" 
-          className="font-mono text-xl tracking-[0.2em] uppercase text-stone-600 hover:text-sky-600 transition-all duration-300"
+          className="font-mono text-xl tracking-[0.2em] uppercase text-stone-50 hover:text-cyan-600 transition-all duration-300"
         >
           Andrew Koh
         </Link>
@@ -31,7 +31,7 @@ function Navbar() {
             <Home size={20} strokeWidth={checkActive('/') ? 2.5 : 2} />
             <span className="text-[10px] uppercase font-bold mt-1 tracking-widest">Home</span>
             {checkActive('/') && (
-              <div className="w-1 h-1 bg-sky-700 rounded-full mt-1 shadow-[0_0_8px_#38bdf8]" />
+              <div className="w-1 h-1 bg-cyan-700 rounded-full mt-1 shadow-[0_0_8px_#22d3ee]" />
             )}
           </Link>
 
@@ -39,7 +39,7 @@ function Navbar() {
             <FolderCode size={20} strokeWidth={checkActive('/projects') ? 2.5 : 2} />
             <span className="text-[10px] uppercase font-bold mt-1 tracking-widest">Projects</span>
             {checkActive('/projects') && (
-              <div className="w-1 h-1 bg-sky-700 rounded-full mt-1 shadow-[0_0_8px_#38bdf8]" />
+              <div className="w-1 h-1 bg-cyan-700 rounded-full mt-1 shadow-[0_0_8px_#22d3ee]" />
             )}
           </Link>
         </div>

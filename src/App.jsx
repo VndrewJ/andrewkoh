@@ -10,14 +10,14 @@ function App() {
 
   return (
     <Router>
-      <div className="relative min-h-screen bg-slate-400 flex flex-col">
+      <div className="relative min-h-screen bg-[#fff0d7] flex flex-col">
         
         <div 
-          className="fixed top-0 left-0 w-60 h-60 bg-sky-700 pointer-events-none z-0 opacity-10"
+          className="fixed top-0 left-0 w-65 h-65 bg-cyan-800 pointer-events-none z-0 opacity-100"
           style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }}
         />
         <div 
-          className="fixed top-0 left-0 w-40 h-40 bg-sky-700 pointer-events-none z-0 opacity-20"
+          className="fixed top-0 left-0 w-45 h-45 bg-cyan-700 pointer-events-none z-0 opacity-100"
           style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }}
         />
 
